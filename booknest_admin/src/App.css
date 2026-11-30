@@ -1,109 +1,652 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+    box-sizing: border-box;
+}
+
 body {
     overflow-x: hidden;
     margin: 0;
-    font-family:
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: #1f2937;
+    background-color: #f5f6f8;
 }
+
+/* ===== Header ===== */
 .header-bna {
-    background-color: red;
-    color: white;
-    padding: 10px;
+    background-color: #b91c1c;
+    color: #fff;
+    padding: 14px 24px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 21px;
 }
+
+/* ===== Nội dung chính ===== */
 .table-main {
-    flex: 1;
-    padding-left: 100px;
-    padding-right: 100px;
-    padding-top: 20px;
-    background-color: blue;
+    max-width: 1068px;
+    margin: 0 auto;
+    padding: 24px 0;
 }
 
 .table-header {
-    font-weight: bold;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    margin-bottom: 4px;
 }
+
 .table-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
     color: #1f2937;
 }
+
 .table-header button {
-    background-color: red;
-    color: white;
-    border-radius: 5px;
-    padding: 10px 20px;
+    background-color: #b91c1c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-family: inherit;
     cursor: pointer;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    border-spacing: 0;
-    border: 1px solid black;
-    border-radius: 10px;
-    overflow: hidden;
-    font-size: 14px;
-    background-color: #ffffff;
-}
-.th,
-td,
-th {
-    padding: 12px 15px;
-    text-align: left;
-    border-bottom: 1px solid black;
+.table-header button:hover {
+    background-color: #991b1b;
 }
 
-.th {
-    background-color: #f1f5f9;
-    font-weight: 600;
+/* ===== Bảng ===== */
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    background-color: #fff;
 }
+
+thead th:nth-child(1) { width: 25%; }
+thead th:nth-child(2) { width: 11%; }
+thead th:nth-child(3) { width: 12.5%; }
+thead th:nth-child(4) { width: 11%; }
+thead th:nth-child(5) { width: 10%; }
+thead th:nth-child(6) { width: 17%; }
 
 th,
 td {
-    vertical-align: middle;
+    padding: 12px;
     text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-.tr:last-child td {
+th {
+    background-color: #f8fafc;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+tbody tr:last-child td {
     border-bottom: none;
 }
 
-tbody tr:nth-child(even) {
-    background: #f3f2f2;
-}
-.tbody tr:hover {
-    background: #e0f2fe;
+/* ===== Tồn kho ===== */
+.out-of-stock {
+    color: #dc2626;
+    font-weight: 700;
 }
 
-tr button {
+/* ===== Trạng thái (badge) ===== */
+.col-6 div {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: #dcfce7;
+    color: #166534;
+    white-space: nowrap;
+}
+
+.not-available div {
+    background-color: #e5e7eb;
+    color: #4b5563;
+}
+
+/* ===== Nút thao tác ===== */
+td button {
     cursor: pointer;
-    background-color: white;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 4px 10px;
+    background-color: #fff;
+    color: #374151;
+    border: 1px solid #d1d5db;
     border-radius: 5px;
 }
 
-.btn-update {
-    border: 1px solid green;
+.btn-update:hover {
+    background-color: #f3f4f6;
 }
+
 .btn-delete {
-    color: red;
-    margin-left: 10px;
-    border: 1px solid red;
+    margin-left: 6px;
+    color: #b91c1c;
+    border-color: #fca5a5;
 }
-.out-of-stock {
-    color: red;
+
+.btn-delete:hover {
+    background-color: #fef2f2;
 }
-.not-available div {
-  width: 70%;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  text-align: center;
-  border-radius: 5px;
-  background-color: #f3f2f2;
-  color: gray;
+
+/* ===== Màn hình vừa: chừa lề hai bên ===== */
+@media (max-width: 1116px) {
+    .table-main {
+        padding: 24px;
+    }
+}
+
+td.col-7 {
+    white-space: nowrap;
+}
+
+/* ===== Mobile: mỗi dòng thành 1 thẻ ===== */
+@media (max-width: 768px) {
+    .table-main {
+        padding: 20px 16px;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    table {
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+        margin-top: 12px;
+    }
+
+    /* ẩn tiêu đề cột nhưng vẫn giữ cho screen reader */
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    tbody tr {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 8px 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 5px 0;
+        border-bottom: none;
+        text-align: right;
+        min-height: 29px;
+    }
+
+    td::before {
+        flex-shrink: 0;
+        font-weight: 600;
+        color: #4b5563;
+        text-align: left;
+    }
+
+    td:nth-child(1)::before { content: "Tên"; }
+    td:nth-child(2)::before { content: "SKU"; }
+    td:nth-child(3)::before { content: "Danh mục"; }
+    td:nth-child(4)::before { content: "Giá"; }
+    td:nth-child(5)::before { content: "Tồn kho"; }
+    td:nth-child(6)::before { content: "Trạng thái"; }
+    td:nth-child(7)::before { content: "Thao tác"; }
+
+    td.col-1 {
+        font-weight: 700;
+    }
+
+    td.col-7 {
+        white-space: normal;
+    }
+}
+
+/* ===== Form Thêm / Sửa ===== */
+.product-form {
+    margin-top: 16px;
+    padding: 24px;
+    max-width: 640px;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 4px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
+}
+
+.field-error {
+    min-height: 18px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #dc2626;
+}
+
+.form-error {
+    max-width: 640px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-primary,
+.btn-cancel,
+.btn-danger {
+    padding: 9px 18px;
+    font-size: 14px;
+    font-family: inherit;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-primary,
+.btn-danger {
+    color: #fff;
+    background-color: #b91c1c;
+    border: none;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+    background-color: #991b1b;
+}
+
+.btn-primary:disabled,
+.btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-cancel {
+    color: #374151;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+}
+
+.btn-cancel:hover {
+    background-color: #f3f4f6;
+}
+
+/* ===== Modal xác nhận ===== */
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(17, 24, 39, 0.5);
+}
+
+.dialog-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dialog-box h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.dialog-box p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed;
+    top: 64px;
+    right: 24px;
+    z-index: 200;
+    padding: 12px 18px;
+    font-size: 14px;
+    color: #166534;
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .product-form {
+        padding: 16px;
+    }
+
+    .toast {
+        left: 16px;
+        right: 16px;
+    }
+}
+
+
+/* ===== Thanh tìm kiếm & lọc ===== */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.filter-select {
+    min-width: 160px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
+}
+
+/* ===== Trạng thái tải / lỗi / rỗng ===== */
+.state-box {
+    margin-top: 20px;
+    padding: 24px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+}
+
+.btn-retry {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #fff;
+    background-color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-retry:hover {
+    background-color: #991b1b;
+}
+
+/* ===== Phân trang ===== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-page {
+    padding: 7px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #374151;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-page:hover:not(:disabled) {
+    background-color: #f3f4f6;
+}
+
+.btn-page:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-current {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .search-input,
+    .filter-select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ===== Thanh tìm kiếm & lọc ===== */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.filter-select {
+    min-width: 160px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
+}
+
+/* ===== Trạng thái tải / lỗi / rỗng ===== */
+.state-box {
+    margin-top: 20px;
+    padding: 24px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+}
+
+.btn-retry {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #fff;
+    background-color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-retry:hover {
+    background-color: #991b1b;
+}
+
+/* ===== Phân trang ===== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-page {
+    padding: 7px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #374151;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-page:hover:not(:disabled) {
+    background-color: #f3f4f6;
+}
+
+.btn-page:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-current {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .search-input,
+    .filter-select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
 }
