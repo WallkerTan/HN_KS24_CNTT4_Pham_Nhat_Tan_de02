@@ -1,6 +1,109 @@
 /* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2937;
+    overflow-x: hidden;
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: #1f2937;
+}
+.header-bna {
+    background-color: red;
+    color: white;
+    padding: 10px;
+}
+.table-main {
+    flex: 1;
+    padding-left: 100px;
+    padding-right: 100px;
+    padding-top: 20px;
+    background-color: blue;
+}
+
+.table-header {
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.table-header h2 {
+    color: #1f2937;
+}
+.table-header button {
+    background-color: red;
+    color: white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-spacing: 0;
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+.th,
+td,
+th {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid black;
+}
+
+.th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+th,
+td {
+    vertical-align: middle;
+    text-align: left;
+}
+
+.tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #f3f2f2;
+}
+.tbody tr:hover {
+    background: #e0f2fe;
+}
+
+tr button {
+    cursor: pointer;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.btn-update {
+    border: 1px solid green;
+}
+.btn-delete {
+    color: red;
+    margin-left: 10px;
+    border: 1px solid red;
+}
+.out-of-stock {
+    color: red;
+}
+.not-available div {
+  width: 70%;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  text-align: center;
+  border-radius: 5px;
+  background-color: #f3f2f2;
+  color: gray;
 }
